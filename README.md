@@ -43,7 +43,7 @@ Run the notebooks in order (01 → 02 → 03), from inside the `notebooks/` fold
 - **Split:** stratified 70 / 15 / 15 train / validation / test (`random_state=42`). The split happens before any preprocessing is fitted to prevent data leakage.
 - **Baseline (paper):** one-hot encoding + min-max scaling; DNN with 7 hidden layers × 100 softplus units, sigmoid output, binary cross-entropy, Adam (learning rate 0.01). Experiment 1 uses the original data; Experiment 2 adds ADASYN oversampling (training set only).
 - **Extension:** validation search over architecture (paper vs. smaller 64-32 ReLU network), learning rate (0.01 vs. 0.001) and imbalance handling (none / ADASYN / class weights) with early stopping; decision-threshold tuning on validation; comparison with logistic regression.
-- **Evaluation:** accuracy plus precision, recall and F1 for the attrition class, and ROC AUC. Neural network results are reported as mean ± standard deviation over 5 random seeds. The test set is used only for the final comparison.
+- **Evaluation:** accuracy plus precision, recall and F1 for the attrition class, and ROC AUC. Neural network results are reported as mean ± standard deviation over 5 random seeds. The test set is never used to make a choice; it only reports final scores.
 
 ## Results
 Test set (221 employees, 36 leavers). DNN values are the mean ± standard deviation over 5 seeds.
