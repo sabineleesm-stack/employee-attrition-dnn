@@ -44,7 +44,7 @@ def build_paper_dnn(n_inputs, n_hidden_layers=7, units=100, activation="softplus
 
     Input -> 7 hidden layers x 100 neurons (softplus) -> 1 sigmoid output.
     Loss: binary cross-entropy. Optimizer: Adam (initial learning rate 0.01).
-    `dropout` is 0 for the paper's model; notebook 03 uses it as an extension.
+    `dropout` is 0 for the paper's model; notebook 03 also leaves it disabled.
     """
     from tensorflow import keras
     layers = [keras.Input(shape=(n_inputs,))]
